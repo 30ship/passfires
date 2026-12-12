@@ -66,7 +66,7 @@ class VerifyAndroidManifestTests(unittest.TestCase):
                 tmpdir,
                 "m36.xml",
                 """<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-                    package="com.nightcode.luci"
+                    package="com.nightcode.luci.passwall2"
                     android:versionCode="42">
                     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36"/>
                     <uses-permission android:name="android.permission.INTERNET"/>
@@ -81,7 +81,7 @@ class VerifyAndroidManifestTests(unittest.TestCase):
                 tmpdir,
                 "m36_bad.xml",
                 """<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-                    package="com.nightcode.luci"
+                    package="com.nightcode.luci.passwall2"
                     android:versionCode="42">
                     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36"/>
                     <uses-permission android:name="android.permission.INTERNET"/>
@@ -97,7 +97,7 @@ class VerifyAndroidManifestTests(unittest.TestCase):
                 tmpdir,
                 "m37.xml",
                 """<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-                    package="com.nightcode.luci"
+                    package="com.nightcode.luci.passwall2"
                     android:versionCode="422">
                     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="37"/>
                     <uses-permission android:name="android.permission.INTERNET"/>
@@ -121,7 +121,7 @@ class VerifyAndroidManifestTests(unittest.TestCase):
                 tmpdir,
                 "m37_bad.xml",
                 """<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-                    package="com.nightcode.luci">
+                    package="com.nightcode.luci.passwall2">
                     <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="37"/>
                     <uses-permission android:name="android.permission.INTERNET"/>
                     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" android:maxSdkVersion="36"/>
@@ -142,7 +142,7 @@ class VerifyAndroidManifestTests(unittest.TestCase):
             pubspec_fixture = self._write_temp_file(tmp, "pubspec.yaml", "name: x\nversion: 2.9.0+99\n")
 
             xml_out = """<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-                package="com.nightcode.luci"
+                package="com.nightcode.luci.passwall2"
                 android:versionCode="992">
                 <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36"/>
                 <uses-permission android:name="android.permission.INTERNET"/>
