@@ -4,6 +4,8 @@
 name: Build APK
 
 on:
+  push:
+      branches: [passwall2]
   workflow_dispatch:
     inputs:
       build_name:
