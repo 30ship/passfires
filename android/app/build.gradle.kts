@@ -64,7 +64,9 @@ android {
     productFlavors {
         create("community") {
             dimension = "version"
-            applicationId = "com.nightcode.luci"
+            // PassWall2 fork: install side-by-side with upstream YALA so an
+            // existing install (and its saved routers) is never overwritten.
+            applicationId = "com.nightcode.luci.passwall2"
         }
         create("playstore") {
             dimension = "version"

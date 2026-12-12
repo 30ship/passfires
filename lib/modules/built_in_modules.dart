@@ -23,6 +23,7 @@ import 'adguard_home/adguard_home_module.dart';
 import 'advanced_reboot/advanced_reboot_module.dart';
 import 'log_viewer/log_viewer_module.dart';
 import 'ssh_console/ssh_console_module.dart';
+import 'passwall2/passwall2_module.dart';
 import '../screens/dashboard_screen.dart';
 import '../screens/clients_screen.dart';
 import '../screens/interfaces_screen.dart';
@@ -184,6 +185,7 @@ void registerBuiltInModules() {
     AdvancedRebootModule(),
     LogViewerModule(),
     SshConsoleModule(),
+    PassWall2Module(),
     ClientsModule(),
     InterfacesModule(),
     MoreModule(),
