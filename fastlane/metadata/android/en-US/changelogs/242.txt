@@ -1,0 +1,6 @@
+Passfires v2.11.6-pw2.3 — YALA + PassWall2
+• Native PassWall2 module: status, on/off/restart, logs
+• Node switching: global, shunt default, searchable node list
+• SOCKS config support: switch the node inside your SOCKS config
+• Subscription updates, node ping, ACL & option toggles
+• Dashboard status card
