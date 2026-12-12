@@ -15,7 +15,7 @@ MODE=""
 INPUT_PATH=""
 EXPECTED_TARGET=""
 EXPECTED_MIN=24
-EXPECTED_PACKAGE="com.nightcode.luci"
+EXPECTED_PACKAGE="com.nightcode.luci.passwall2"
 EXPECTED_VERSION_CODE=""
 PUBSPEC_PATH=""
 ALLOW_ABI_SPLIT_VC=0
@@ -30,7 +30,7 @@ Usage: sh $0 (--manifest PATH | --apk PATH | --aab PATH) [options]
   --aab PATH                      Path to compiled .aab (requires bundletool or BUNDLETOOL_JAR)
   --expected-target SDK           Assert targetSdkVersion equals SDK (e.g. 36 or 37)
   --expected-min SDK              Assert minSdkVersion equals SDK (default: 24)
-  --expected-package PKG          Assert manifest package equals PKG (default: com.nightcode.luci)
+  --expected-package PKG          Assert manifest package equals PKG (default: com.nightcode.luci.passwall2)
   --expected-version-code CODE    Assert versionCode matches CODE (compiled/merged manifests)
   --pubspec PATH                  Read build number (+CODE) from pubspec.yaml for versionCode check
   --allow-abi-split-version-code  Allow versionCode to equal CODE*10+{1,2,3}
