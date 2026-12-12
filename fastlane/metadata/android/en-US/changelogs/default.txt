@@ -1,7 +1,6 @@
-What's new in v2.11.6:
-• Biometrics & Screen Security for login, passwords, SSH, packages, firmware, etc
-• Themes: Added LuCI Bootstrap, AMOLED Pitch Black, custom accent picker
-• SSH Console: custom port, custom creds, PEM key import auth support
-• Login screen now has an HTTPS toggle
-• Reorderable Quick Actions, swipeable tabs & smoother UI
-• General bug fixes and UI improvements
+Passfires v2.11.6-pw2.3 — YALA + PassWall2
+• Native PassWall2 module: status, on/off/restart, logs
+• Node switching: global, shunt default, searchable node list
+• SOCKS config support: switch the node inside your SOCKS config
+• Subscription updates, node ping, ACL & option toggles
+• Dashboard status card
