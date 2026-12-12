@@ -1,5 +1,44 @@
 <!-- # YALA (Yet Another LuCI App): OpenWrt & LuCI Router Manager -->
 
+# Passfires 🔥 — YALA + PassWall2
+
+**Passfires** is a fork of [YALA (Yet Another LuCI App)](https://github.com/nightcodex7/yala) that adds native **PassWall2** support for OpenWrt routers. Everything upstream YALA does is still here; Passfires adds a PassWall2 module that reuses YALA's router login/session and LuCI/`ubus`/UCI access — no extra accounts, no cloud.
+
+## What the PassWall2 module adds
+
+- **Status at a glance** — installed / enabled / running, on the dashboard and in the module
+- **On / off / restart / stop** PassWall2 from your phone
+- **Node switching** — global node, shunt default node, and searchable node list with tap-to-switch
+- **SOCKS config support** — if your shunt default points at a SOCKS config (e.g. `Socks Config [1081]`), Passfires shows that config, its port and current node, and switching a node changes the node *inside* the SOCKS config, preserving your shunt → SOCKS wiring
+- **Subscription updates** — update one subscription or all of them (`subscribe.lua` on the router)
+- **Logs** — PassWall2 log view
+- **Node ping** — ping a node's address from the router
+- **Toggles** — LAN client proxy, router-itself (localhost) proxy, ACL enable, SOCKS enable, and per-ACL-rule enable/disable
+- **Shunt-rule overview** — read-only view of your shunt rules and their targets
+
+Node credentials (passwords, UUIDs, keys) are never shown in the app, and subscription URLs are displayed masked. Editing node credentials, creating nodes/subscriptions, and editing shunt-rule contents remain LuCI tasks for now.
+
+Changes are committed to UCI and PassWall2 is restarted when enabled, matching LuCI's "Save & Apply".
+
+## Install
+
+Download the APK from the **Actions** tab (**Build APK** workflow → latest successful run → artifacts; `app-universal-release.apk` works on any Android phone, or pick your ABI). The app installs as **YALA + PassWall2** (`com.nightcode.luci.passwall2`), side by side with upstream YALA, so it never overwrites an existing install or its saved routers.
+
+## Building
+
+APKs are built by GitHub Actions (`.github/workflows/build-apk.yml`, manual **Run workflow** on the `passwall2` branch). Signing uses the repository secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEY_PROPERTIES_BASE64`, so every build is signed with the same key and updates install over the previous version.
+
+## Branch layout
+
+- `main` — tracks upstream YALA
+- `passwall2` — Passfires changes (PassWall2 module, app name/ID, version)
+
+## License & attribution
+
+GPL-3.0-or-later, same as upstream. Passfires is a fork of [nightcodex7/yala](https://github.com/nightcodex7/yala); all upstream credit belongs to its authors. The original YALA README follows below.
+
+---
+
 <div align="center">
   <img src="assets/images/app_logo.png" width="120" alt="YALA OpenWrt & LuCI Router Manager Logo" />
   <h2>YALA (Yet Another LuCI App)</h2>
