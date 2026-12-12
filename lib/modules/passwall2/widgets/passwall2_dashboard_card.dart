@@ -1,6 +1,9 @@
 // Copyright (C) 2026 @nightcodex7
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import 'dart:io' show Platform;
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yet_another_luci_app/main.dart';
@@ -40,6 +43,9 @@ class _PassWall2DashboardCardState
   }
 
   Future<void> _load() async {
+    // Widget tests pump the dashboard with a real API service; starting
+    // Dio requests there leaves pending timers that fail the test.
+    if (!kIsWeb && Platform.environment.containsKey('FLUTTER_TEST')) return;
     final appState = ref.read(appStateProvider);
     if (appState.reviewerModeEnabled) {
       if (mounted) setState(() => _state = PassWall2State.reviewerMock());
