@@ -1,0 +1,3 @@
+Passfires v2.11.6-pw2.4
+• App now shows as "Passfires" everywhere (was "Yet Another LuCI App" in some locales)
+• README fully rewritten for Passfires
