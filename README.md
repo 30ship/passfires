@@ -22,11 +22,11 @@ Changes are committed to UCI and PassWall2 is restarted when enabled, matching L
 
 ## Install
 
-Download the APK from the **Actions** tab (**Build APK** workflow → latest successful run → artifacts; `app-universal-release.apk` works on any Android phone, or pick your ABI). The app installs as **YALA + PassWall2** (`com.nightcode.luci.passwall2`), side by side with upstream YALA, so it never overwrites an existing install or its saved routers.
+Download the APK from **[Releases](https://github.com/30ship/passfires/releases)** — `app-arm64-v8a-release.apk` fits most phones, or grab `app-universal-release.apk` if you're unsure. The app installs as **YALA + PassWall2** (`com.nightcode.luci.passwall2`), side by side with upstream YALA, so it never overwrites an existing install or its saved routers.
 
 ## Building
 
-APKs are built by GitHub Actions (`.github/workflows/build-apk.yml`, manual **Run workflow** on the `passwall2` branch). Signing uses the repository secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEY_PROPERTIES_BASE64`, so every build is signed with the same key and updates install over the previous version.
+APKs are built by GitHub Actions (`.github/workflows/build-apk.yml`) — automatically on every push to the `passwall2` branch, or manually via **Run workflow**. Public versions are published to **Releases** by the Release workflow with a version tag. Signing uses the repository secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEY_PROPERTIES_BASE64`, so every build is signed with the same key and updates install over the previous version.
 
 ## Branch layout
 
