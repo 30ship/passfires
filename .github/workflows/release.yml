@@ -5,7 +5,8 @@ name: Release
 
 on:
   push:
-    tags: ['v*']
+    branches: [passwall2]
+    paths: ['pubspec.yaml']
   workflow_dispatch:
     inputs:
       version:
@@ -39,11 +40,25 @@ jobs:
           test -s "$CHANGELOG_FILE"
           echo "CHANGELOG_FILE=$CHANGELOG_FILE" >> "$GITHUB_ENV"
 
+      - name: Resolve Version Tag
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ -n "$INPUT_VERSION" ]; then
+            echo "tag=$INPUT_VERSION" >> "$GITHUB_OUTPUT"
+          elif [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          else
+            V=$(sed -n 's/^version:[[:space:]]*\([^[:space:]+]*\).*/\1/p' pubspec.yaml | head -n 1)
+            echo "tag=v$V" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Create Release with Notes
         uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1
         with:
-          tag: ${{ inputs.version != '' && inputs.version || github.ref_name }}
-          name: Passfires ${{ inputs.version != '' && inputs.version || github.ref_name }}
+          tag: ${{ steps.version.outputs.tag }}
+          name: Passfires ${{ steps.version.outputs.tag }}
           token: ${{ secrets.GITHUB_TOKEN }}
           bodyFile: ${{ env.CHANGELOG_FILE }}
           generateReleaseNotes: false
@@ -202,11 +217,25 @@ jobs:
             build/app/intermediates/merged_native_libs/communityRelease/**
             build/ci-private-symbols/communityRelease/**
 
+      - name: Resolve Version Tag
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ -n "$INPUT_VERSION" ]; then
+            echo "tag=$INPUT_VERSION" >> "$GITHUB_OUTPUT"
+          elif [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          else
+            V=$(sed -n 's/^version:[[:space:]]*\([^[:space:]+]*\).*/\1/p' pubspec.yaml | head -n 1)
+            echo "tag=v$V" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Update Release with Artifacts
         uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1
         with:
           artifacts: "build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk,build/app/outputs/flutter-apk/app-arm64-v8a-release.apk,build/app/outputs/flutter-apk/app-x86_64-release.apk,build/app/outputs/flutter-apk/app-universal-release.apk,build/app/outputs/bundle/communityRelease/app-community-release.aab"
-          tag: ${{ inputs.version != '' && inputs.version || github.ref_name }}
+          tag: ${{ steps.version.outputs.tag }}
           token: ${{ secrets.GITHUB_TOKEN }}
           allowUpdates: true
           makeLatest: true
