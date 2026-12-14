@@ -36,13 +36,13 @@ Inherited from YALA and fully working:
 
 ## Install
 
-Download the APK from **[Releases](https://github.com/30ship/passfires/releases)** — `app-arm64-v8a-release.apk` fits most phones, or grab `app-universal-release.apk` if you're unsure. The app installs as **YALA + PassWall2** (`com.nightcode.luci.passwall2`), side by side with upstream YALA, so it never overwrites an existing install or its saved routers.
+Download the APK from **[Releases](https://github.com/30ship/passfires/releases)** — `app-arm64-v8a-release.apk` fits most phones, or grab `app-universal-release.apk` if you're unsure. The app installs as **Passfires** (`com.nightcode.luci.passwall2`), side by side with upstream YALA, so it never overwrites an existing install or its saved routers.
 
 Then add your router with the same address, username, and password you use for LuCI, and open the **PassWall2** module.
 
 ## Building
 
-APKs are built by GitHub Actions (`.github/workflows/build-apk.yml`) — automatically on every push to the `passwall2` branch, or manually via **Run workflow**. Public versions are published to **Releases** by the Release workflow with a version tag. Signing uses the repository secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEY_PROPERTIES_BASE64`, so every build is signed with the same key and updates install over the previous version.
+APKs are built by GitHub Actions (`.github/workflows/build-apk.yml`) — automatically on every push to the `passwall2` branch, or manually via **Run workflow**. Public versions publish to **Releases** automatically: pushing a version bump in `pubspec.yaml` to `passwall2` runs the Release workflow, which reads the version from pubspec (manual **Run workflow** still works too). Signing uses the repository secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEY_PROPERTIES_BASE64`, so every build is signed with the same key and updates install over the previous version.
 
 ## Branch layout
 
